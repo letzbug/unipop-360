@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13111d">
+<title>Panorama · 360°</title>
+<link rel="icon" href="media/orbit.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="engine/main.css">
+<script src="tour.js" defer></script>
+<script src="engine/base.js" defer></script>
+<script src="engine/space.js" defer></script>
+<script src="engine/app.js" defer></script>
+</head>
+<body>
+<main id="stage">
+  <section id="home">
+    <img id="room" alt="" draggable="false">
+    <div class="shade"></div>
+    <div id="dust" aria-hidden="true"></div>
+    <header>
+      <button id="brand"><span id="brandMark"></span><strong id="name"></strong><span class="brand-360">360°</span></button>
+      <div class="tools">
+        <nav id="language"></nav>
+        <button class="round audio"></button>
+        <button class="round full"></button>
+      </div>
+    </header>
+    <div class="heading"><div class="welcome"><span id="welcome"></span></div><h1></h1><p id="lead"></p></div>
+    <div id="gallery"><div id="cards"></div></div>
+    <div id="dots"></div>
+    <div id="launch"><button id="vr"></button></div>
+    <footer><button id="about"></button><button id="guide"></button></footer>
+  </section>
+  <section id="player" hidden>
+    <canvas id="screen"></canvas>
+    <div id="overlay">
+      <div id="bar"><button class="glass" id="back"></button><div class="now"><span id="film"></span><small id="demo"></small></div></div>
+      <div id="hint"></div>
+      <div id="transport" class="glass">
+        <button id="play"></button><output id="time">0:00</output>
+        <input type="range" min="0" max="1000" step="1" value="0" id="scrub">
+        <output id="total">0:00</output>
+        <button class="audio"></button><button id="center"></button><button class="full"></button>
+      </div>
+    </div>
+    <div id="message" aria-live="polite" hidden><div id="loader"></div><span id="messageText"></span><button id="resume" class="primary" hidden></button></div>
+  </section>
+  <div id="veil"></div>
+  <dialog id="dialog" aria-labelledby="modalHeading"><button id="close" class="round"></button><div id="copy"></div></dialog>
+  <video id="source" playsinline webkit-playsinline preload="none" crossorigin="anonymous"></video>
+</main>
+</body></html>
