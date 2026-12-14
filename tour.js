@@ -20,6 +20,16 @@ window.TOUR = {
     "fr": "Depuis 1976, UniPop accompagne l’apprentissage tout au long de la vie au Luxembourg. Choisissez un thème et explorez la scène à 360°.",
     "en": "UniPop has been part of lifelong learning in Luxembourg since 1976. Pick a topic and explore the scene in 360°."
   },
+  "wall": {
+    "enabled": true,
+    "seconds": 6,
+    "effect": "fade",
+    "light": true,
+    "loop": true,
+    "sound": false,
+    "fit": "contain",
+    "items": []
+  },
   "cards": [
     {
       "title": {

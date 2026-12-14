@@ -50,6 +50,12 @@ const dict={
  reset:loc('Zentrieren','Recentrer','Recenter'),
 };
 const iconPaths={
+ forward:'M4 5l11 7-11 7V5zM19 5v14',
+ rewind:'M20 5L9 12l11 7V5zM5 5v14',
+ cinema:'M2 5q10 3 20 0v14q-10-3-20 0zM10 10l4 2-4 2z',
+ mediaAdd:'M12 16V4M7 9l5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+ bin:'M3 6h18M10 3h4M6 6l1 14h10l1-14M10 10v6m4-6v6',
+ higher:'M6 15l6-6 6 6',lower:'M6 9l6 6 6-6',
  chat:'M20 11c0 3.9-3.8 7-8.5 7-1 0-2-.1-3-.4L4 20l.9-4C3.1 14.7 2 13 2 11c0-3.9 4.1-7 9.5-7 4.7 0 8.5 3.1 8.5 7ZM20 9c1.4 1 2 2.4 2 4 0 2-1 3.9-2.8 5.2L20 21l-4.1-2-2 .2',
  laptop:'M4 16V5.8C4 4.8 4.8 4 5.8 4h12.4c1 0 1.8.8 1.8 1.8V16M3 16h18l1 2.7Q22 20 20.5 20h-17Q2 20 2 18.7zM10 16v1h4v-1',
  lotus:'M12 19C5 12 12 3 12 3s7 9 0 16Zm-3-8L3 8c0 9 6 11 9 11s9-2 9-11l-6 3M2 14l-1 0c1 5 7 7 11 5 4 2 10 0 11-5h-1',

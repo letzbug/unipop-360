@@ -177,3 +177,32 @@ body.xr *{animation-play-state:paused!important}
 h1{white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
 #brandMark[hidden]{display:none}
 .slot .card{backface-visibility:hidden}
+#theatre{position:fixed;inset:0;background:#0d0a14;isolation:isolate;overflow:hidden}
+#wallScene{position:absolute;inset:0;width:100%;height:100%}
+#wallTop{display:flex;align-items:center;justify-content:space-between;gap:14px;position:absolute;top:max(env(safe-area-inset-top),3vh);left:var(--edge);right:var(--edge)}
+#wallTitle{font-size:clamp(1rem,1.35vw,1.3rem);margin-right:auto;line-height:1.24;text-shadow:0 2px 6px black;font-weight:700}
+#leaveWall{padding:.65rem 1rem;border-radius:48px}
+#wallFlat{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#18121a,#1e151b 7px,#0c0910 9px,#120e14 13px)}
+#wallFlat canvas{grid-area:1/1;width:min(87vw,119vh);border:6px solid #13111c;border-radius:12px;box-shadow:0 0 0 1px #ffffff57,0 16px 70px #08051099;position:relative}
+#wallFlat canvas:not(:last-child){filter:blur(58px);opacity:.69;transform:scale(1.11)}
+.wallTransport{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:40px}
+.wallTransport button{border-radius:50%;width:40px;height:40px;flex-shrink:0}
+.wallTransport button:nth-child(2){background:#f5f2ff;color:#151125}
+.wallTransport output{padding:0 12px;color:#f5f1ff;white-space:nowrap;line-height:1}
+#wallTools{position:absolute;bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#100c19c4}
+#wallTools button:nth-child(2):hover{background:#e2d4ff}
+#wallButton{background:#14112173;border:1px solid #ffffff47;padding:8px 17px}
+#wallButton:hover{background:#38314ab5}
+@media(max-width:680px){
+ footer:has(#wallButton:not([hidden])) #guide span,footer:has(#wallButton:not([hidden])) #about span{display:none}
+ footer:has(#wallButton:not([hidden])) #guide svg,footer:has(#wallButton:not([hidden])) #about svg{width:24px;height:24px}
+ #wallTitle{margin-right:0;font-size:.94rem}#leaveWall span{display:none}
+}
+@media(max-height:610px){
+ #wallButton{padding:8px 11px}#wallTools{bottom:2vh;padding:3px 8px}#wallTools button{width:33px;height:33px}
+ #wallTop{top:2vh}#wallTitle{font-size:.92rem}#leaveWall,.round.full{height:34px}
+ #launch{top:82%}footer{bottom:1.2vh}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #wallButton{position:absolute;right:3.5rem;bottom:0}#guide span{display:none}
+}

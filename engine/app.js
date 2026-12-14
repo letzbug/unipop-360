@@ -15,6 +15,49 @@ const doc=document,stage=$('#stage'),video=$('#source'),room=$('#room'),home=$('
 const state={item:null,video,show,room,muted:store('silent')==='1',gaze:store('gaze')==='1',status:'',xr:false,menu:false,angles:[0,0],fov:75,dirty:true};
 let clock,serial=0,ownFull=false,hoverIndex=Math.floor(show.cards.length/2),trigger,scene,vrSupported=false,hideHint,autohide,timeout,scrollID;
 const n=show.cards.length;
+const wallButton=$('#wallButton'),theatre=$('#theatre'),theatreTools=$('#wallTools');
+const wallOK=show.wall?.enabled!==false;
+let localReel=null,wallClock,refreshTools,softWall=false;
+wallButton.hidden=!wallOK;
+function runWall(now){
+ if(!localReel)return;
+ localReel.tick(now,!doc.hidden);
+ if(!softWall){
+  try{softWall=!scene.rear($('#wallScene'),localReel)}catch{softWall=true}
+  if(softWall){
+   $('#wallScene').hidden=true;const mount=$('#wallFlat');mount.hidden=false;
+   const layers=[];
+   if(localReel.opts.light)layers.push(localReel.halo);
+   mount.replaceChildren(...layers,localReel.frame);
+  }
+ }
+ refreshTools();wallClock=requestAnimationFrame(runWall);
+}
+function visitWall(){
+ if(state.item||state.xr||!wallOK||localReel)return;
+ localReel=MediaWall.create(show,1600,Number(window.WALL_START)||0,state.muted);
+ home.hidden=true;theatre.hidden=false;softWall=false;
+ $('#wallScene').hidden=false;$('#wallFlat').hidden=true;
+ theatreTools.replaceChildren();refreshTools=MediaWall.controls(theatreTools,localReel);
+ veil();$('#leaveWall').focus({preventScroll:true});runWall(performance.now());
+}
+function leaveWall(){
+ if(!localReel)return;
+ cancelAnimationFrame(wallClock);localReel.close();localReel=null;
+ scene.closeRear();$('#wallFlat').replaceChildren();theatreTools.replaceChildren();refreshTools=null;
+ theatre.hidden=true;home.hidden=false;veil();requestAnimationFrame(onResize);wallButton.focus({preventScroll:true});
+}
+wallButton.onclick=visitWall;$('#leaveWall').onclick=leaveWall;
+doc.addEventListener('keydown',e=>{
+ if(!localReel)return;
+ if(e.key==='Escape')leaveWall();
+ else if(e.key==='ArrowLeft')localReel.step(-1);
+ else if(e.key==='ArrowRight')localReel.step(1);
+ else if(e.code==='Space'){e.preventDefault();localReel.toggle()}
+ else if(e.key.toLowerCase()==='m'&&localReel.hasVideo)localReel.audio();
+});
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden)localReel?.tick(performance.now(),false)});
+window.addEventListener('pagehide',()=>localReel?.tick(performance.now(),false));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const style=doc.documentElement.style;
 style.setProperty('--accent',show.accent);style.setProperty('--count',n);
@@ -62,7 +105,7 @@ gallery.addEventListener('scroll',()=>{cancelAnimationFrame(scrollID);scrollID=r
  activeCard(ind);
 })},{passive:true});
 function onResize(){
- if(state.item||state.xr)return;
+ if(state.item||state.xr||localReel)return;
  const pad=(gallery.clientWidth-cards.firstElementChild.offsetWidth)/2;
  cards.style.setProperty('--pad',Math.max(0,pad)+'px');
  dots.style.visibility=n<2?'hidden':'';
@@ -87,6 +130,11 @@ function language(code){
  btn($('#vr'),'vr',tx('start'),tx('start'));
  btn($('#about'),'info',aboutName(),aboutName());
  label($('#brand'),aboutName());
+ const wallName=MediaWall.label('wall');
+ btn(wallButton,'cinema',wallName,wallName);
+ $('#wallTitle').textContent=show.name+'  ·  '+wallName;
+ label($('#wallScene'),wallName);
+ btn($('#leaveWall'),'home',tx('lobby'),tx('lobby'));
  btn($('#guide'),'help',tx('help'),tx('help'));
  btn($('#close'),'close',tx('close'));
  btn($('#center'),'target',tx('resetting'));
@@ -104,7 +152,7 @@ function modal(kind){
  const h=el('h2','',kind==='about'?aboutName():tx(kind==='noVRFail'?'start':kind));h.id='modalHeading';copy.append(h);
  function row(ic,k,s){const a=el('h3');a.innerHTML=svg(ic);a.append(document.createTextNode(k));copy.append(a,el('p','',s))}
  if(kind==='help'){
-  row('screen',tx('helpScreen'),tx('screenText'));row('vr','Meta Quest 3',tx('questText'));
+  row('screen',tx('helpScreen'),tx('screenText'));row('vr','Meta Quest 3',tx('questText'));if(wallOK)row('cinema',MediaWall.label('wall'),MediaWall.label('hint'));
   const check=el('input');check.type='checkbox';check.checked=state.gaze;
   check.onchange=()=>{state.gaze=check.checked;store('gaze',state.gaze?'1':'0')};
   const l=el('label');l.append(check,document.createTextNode(tx('gaze')));copy.append(l,el('p','',tx('gazeText')));
@@ -242,6 +290,7 @@ function xrMode(on){
 }
 scene=makeSpace(state,{openMovie,back,togglePlay,toggleSound,language,xrMode,tell});
 language();
+if(window.WALL_PREVIEW||url.searchParams.get('view')==='wall')visitWall();
 const support=async()=>{try{vrSupported=!!(await navigator.xr?.isSessionSupported('immersive-vr'))}catch{vrSupported=false}};
 support();navigator.xr?.addEventListener('devicechange',support);
 $('#vr').onclick=async()=>{
