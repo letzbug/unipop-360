@@ -2,14 +2,14 @@ window.TOUR = {
   "name": "UniPop",
   "accent": "#c6a9ff",
   "lang": "de",
-  "logo": "shows/unipop/logo.png",
+  "logo": "assets/logo.png",
   "logoCrop": [
     0.244,
     0.245,
     0.49,
     0.365
   ],
-  "room": "media/lobby.webp",
+  "room": "assets/room.webp",
   "title": {
     "de": "Entdecke deine Möglichkeiten",
     "fr": "Explorez vos possibilités",
@@ -29,10 +29,13 @@ window.TOUR = {
       },
       "icon": "chat",
       "tint": "#d293ff",
-      "image": "media/covers.webp",
+      "image": "assets/image-1.webp",
       "cell": 0,
       "video": {
-        "all": "media/demo-0.mp4"
+        "all": "assets/film-1-all.mp4",
+        "de": "",
+        "fr": "",
+        "en": ""
       },
       "demo": true,
       "yaw": 0,
@@ -46,10 +49,13 @@ window.TOUR = {
       },
       "icon": "laptop",
       "tint": "#6bbaff",
-      "image": "media/covers.webp",
+      "image": "assets/image-1.webp",
       "cell": 1,
       "video": {
-        "all": "media/demo-1.mp4"
+        "all": "assets/film-2-all.mp4",
+        "de": "",
+        "fr": "",
+        "en": ""
       },
       "demo": true,
       "yaw": 0,
@@ -63,10 +69,13 @@ window.TOUR = {
       },
       "icon": "lotus",
       "tint": "#6df1c5",
-      "image": "media/covers.webp",
+      "image": "assets/image-1.webp",
       "cell": 2,
       "video": {
-        "all": "media/demo-2.mp4"
+        "all": "assets/film-3-all.mp4",
+        "de": "",
+        "fr": "",
+        "en": ""
       },
       "demo": true,
       "yaw": 0,
@@ -80,10 +89,13 @@ window.TOUR = {
       },
       "icon": "palette",
       "tint": "#ffc079",
-      "image": "media/covers.webp",
+      "image": "assets/image-1.webp",
       "cell": 3,
       "video": {
-        "all": "media/demo-3.mp4"
+        "all": "assets/film-4-all.mp4",
+        "de": "",
+        "fr": "",
+        "en": ""
       },
       "demo": true,
       "yaw": 0,
@@ -97,10 +109,13 @@ window.TOUR = {
       },
       "icon": "growth",
       "tint": "#ff8994",
-      "image": "media/covers.webp",
+      "image": "assets/image-1.webp",
       "cell": 4,
       "video": {
-        "all": "media/demo-4.mp4"
+        "all": "assets/film-5-all.mp4",
+        "de": "",
+        "fr": "",
+        "en": ""
       },
       "demo": true,
       "yaw": 0,
@@ -114,10 +129,13 @@ window.TOUR = {
       },
       "icon": "chef",
       "tint": "#6de4d9",
-      "image": "media/covers.webp",
+      "image": "assets/image-1.webp",
       "cell": 5,
       "video": {
-        "all": "media/demo-5.mp4"
+        "all": "assets/film-6-all.mp4",
+        "de": "",
+        "fr": "",
+        "en": ""
       },
       "demo": true,
       "yaw": 0,
@@ -131,10 +149,13 @@ window.TOUR = {
       },
       "icon": "temple",
       "tint": "#9eb7ff",
-      "image": "media/covers.webp",
+      "image": "assets/image-1.webp",
       "cell": 6,
       "video": {
-        "all": "media/demo-6.mp4"
+        "all": "assets/film-7-all.mp4",
+        "de": "",
+        "fr": "",
+        "en": ""
       },
       "demo": true,
       "yaw": 0,
